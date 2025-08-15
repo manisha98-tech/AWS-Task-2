@@ -1,0 +1,67 @@
+ubuntu@ip-10-0-1-205:~$ aws ec2 describe-route-tables --filters "Name=vpc-id,Values=vpc-0b77864c664b5da3c"
+{
+    "RouteTables": [
+        {
+            "Associations": [
+                {
+                    "Main": true,
+                    "RouteTableAssociationId": "rtbassoc-023270d8c722ffe8f",
+                    "RouteTableId": "rtb-01f8e2b198de8d3bf",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-01f8e2b198de8d3bf",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [],
+            "VpcId": "vpc-0b77864c664b5da3c",
+            "OwnerId": "810244486624"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-0293f7d34d3e85ef6",
+                    "RouteTableId": "rtb-0e1b8e1633191a361",
+                    "SubnetId": "subnet-0211a9bf7dadda271",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-0e1b8e1633191a361",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "GatewayId": "igw-015f4c53914cf1d81",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "PublicRT"
+                }
+            ],
+            "VpcId": "vpc-0b77864c664b5da3c",
+            "OwnerId": "810244486624"
+        }
+    ]
+}
